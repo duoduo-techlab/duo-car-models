@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8fa">
+  <meta name="description" content="在 DUO Models 在线预览哈弗二代大狗 3D 车模，切换车身配色、视角，体验车门、车窗与灯光动画，下载 GLB 文件。">
+  <link rel="icon" type="image/svg+xml" href="/duo.svg">
+  <link rel="stylesheet" href="/src/style.css">
+  <title>哈弗二代大狗 2024 · DUO Models</title>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/duo.svg" alt="" width="48" height="32"><span>DUO MODELS</span></div>
+    <div class="library">
+      <button id="library" aria-expanded="false" aria-controls="models">车模库<i data-lucide="chevron-down"></i></button>
+      <nav id="models" aria-label="车模库" class="popover" hidden></nav>
+    </div>
+    <nav class="actions" aria-label="模型操作">
+      <button id="info" aria-label="模型信息"><i data-lucide="box"></i><span>模型信息</span></button>
+      <button id="share" aria-label="分享"><i data-lucide="share-2"></i><span>分享</span></button>
+      <button id="download" class="primary"><i data-lucide="download"></i>下载模型</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="sky"></div>
+    <div class="ground"></div>
+    <div class="title">
+      <p class="eyebrow"><i></i><span id="english"></span></p>
+      <h1></h1>
+      <p class="meta"><span>2024 款</span><span>SUV</span><span id="format"></span></p>
+    </div>
+    <div id="frame">
+      <div class="track" aria-hidden="true"><div></div></div>
+      <img id="poster" alt="" fetchpriority="high">
+    </div>
+    <canvas id="viewer" tabindex="0" aria-label="3D 车模，拖动或按方向键旋转，使用滚轮或加减键缩放"></canvas>
+    <aside aria-label="展示设置">
+      <button id="night" aria-label="切换夜景" title="切换夜景" aria-pressed="false"><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
+      <button id="reset" aria-label="重置视角和部件" title="重置视角和部件"><i data-lucide="rotate-ccw"></i></button>
+      <button id="fullscreen" aria-label="全屏预览" title="全屏预览"><i data-lucide="maximize"></i><i data-lucide="minimize"></i></button>
+    </aside>
+    <div id="guide">
+      <button id="spin" aria-label="自动旋转" title="自动旋转" aria-pressed="false">
+        <svg viewBox="0 0 55 32" width="55" height="32" fill="none" aria-hidden="true">
+          <path d="M9 11C-5 16 3 24 24 24.6M20 21l5 3.6-5 3.6M46 11C59 15.5 54 23 31 24.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="12" y="16" fill="currentColor">360°</text>
+        </svg>
+      </button>
+      <span class="desktop-tip">拖动旋转<span>·</span>滚轮缩放</span>
+      <span class="touch-tip">单指旋转<span>·</span>双指缩放</span>
+      <span class="spinning">点击暂停旋转</span>
+    </div>
+    <section id="part-panel" class="popover" aria-label="部件控制" hidden></section>
+    <p role="status" id="status">正在加载 3D 车模</p>
+  </main>
+
+  <footer>
+    <section class="color-block" aria-label="车身配色">
+      <p>车身颜色<b id="color-name"></b></p>
+      <div id="paints"></div>
+    </section>
+    <nav id="parts" aria-label="互动部件"></nav>
+    <section class="view-block" aria-label="预设视角">
+      <div id="views"></div>
+    </section>
+  </footer>
+
+  <dialog aria-labelledby="dialog-title">
+    <div class="dialog-top">
+      <h2 id="dialog-title"></h2>
+      <button id="close" aria-label="关闭"><i data-lucide="x"></i></button>
+    </div>
+    <div id="details"></div>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
