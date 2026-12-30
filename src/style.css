@@ -384,6 +384,22 @@ h2 { font-size: 21px }
 .file .lucide:first-child { width: 25px; height: 25px }
 #details p { color: var(--secondary); font-size: 13px; margin-top: 18px }
 #details .primary { width: 100%; margin-top: 20px }
+.qq { display: grid; justify-items: center; gap: 14px; text-align: center }
+#details .qq-lede { margin: 0; font-size: 13px; line-height: 1.75; color: var(--secondary) }
+/* 二维码必须保持白底深色：反色或低对比会让手机扫不出来 */
+.qq-card {
+  margin: 0;
+  padding: 12px 12px 8px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 18px 40px -26px rgb(10 22 45 / 75%);
+}
+.qq-card img { display: block; width: 176px; height: auto; margin: 0 auto }
+.qq-card figcaption { margin-top: 6px; font-size: 12px; color: #5a6b80 }
+#details .qq-num { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 0 }
+.qq-num span { font-size: 12px; color: var(--secondary) }
+.qq-num strong { font: 650 20px/1.4 Exo, sans-serif; letter-spacing: .06em; color: var(--accent) }
+#details .qq .primary { margin-top: 0 }
 #details input { font: 14px/1.4 "Segoe UI", sans-serif; color: var(--secondary); padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); width: 100% }
 dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 20px }
 dt { color: var(--secondary); font-size: 13px }

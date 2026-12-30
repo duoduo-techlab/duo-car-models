@@ -1,5 +1,5 @@
 import { Box, Check, ChevronDown, Copy, Download, FileBox, Film,
-  Maximize, Minimize, Moon, RotateCcw, Share2, Sun, X, createIcons } from 'lucide'
+  Maximize, Minimize, Moon, RotateCcw, Share2, Sun, Users, X, createIcons } from 'lucide'
 import { models, paints, views } from './models.js'
 import { partControls } from './parts.js'
 
@@ -7,7 +7,7 @@ const $ = selector => document.querySelector(selector)
 const modelId = new URLSearchParams(location.search).get('model')
 const model = models.find(item => item.id === modelId) ?? models[0]
 const icons = { Box, Check, ChevronDown, Copy, Download, FileBox, Film,
-  Maximize, Minimize, Moon, RotateCcw, Share2, Sun, X }
+  Maximize, Minimize, Moon, RotateCcw, Share2, Sun, Users, X }
 const renderIcons = () => createIcons({ icons, attrs: { 'stroke-width': 1.8, 'aria-hidden': 'true' } })
 const image = (item, index) => import.meta.env.BASE_URL + item.poster + '-' + index + '.webp'
 const body = document.body
@@ -89,6 +89,44 @@ function download() {
       </div>
       <i data-lucide="download"></i>
     </a>`).join('') + '<p>下载文件保留原始银灰色车漆，网页试色仅用于预览。</p>')
+}
+const QQ_GROUP = '1062571544'
+$('#community').onclick = () => {
+  show('用户交流群', `<div class="qq">
+      <p class="qq-lede">这是 DUO Models 的用户交流群。车模使用、试色和下载遇到问题，或者想看新车型进度，都可以来群里聊。</p>
+      <figure class="qq-card">
+        <img src="${import.meta.env.BASE_URL}qq-group.png" width="248" height="229"
+             loading="lazy" decoding="async"
+             alt="DUO Models 用户 QQ 群二维码，群号 ${QQ_GROUP}">
+        <figcaption>扫一扫，加入群聊</figcaption>
+      </figure>
+      <p class="qq-num"><span>QQ 群号</span><strong>${QQ_GROUP}</strong></p>
+      <button id="copy-qq" class="primary"><i data-lucide="copy"></i>复制群号</button>
+    </div>`)
+  $('#copy-qq').onclick = async () => {
+    const button = $('#copy-qq')
+    try {
+      await copyText(QQ_GROUP)
+      button.innerHTML = '<i data-lucide="check"></i>已复制'
+      renderIcons()
+    } catch {
+      button.textContent = '复制失败，请手动输入群号'
+    }
+  }
+}
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text)
+  const area = document.createElement('textarea')
+  area.value = text
+  area.setAttribute('readonly', '')
+  area.style.cssText = 'position:fixed;top:-1000px;opacity:0'
+  document.body.appendChild(area)
+  area.select()
+  try {
+    if (!document.execCommand('copy')) throw new Error('copy failed')
+  } finally {
+    document.body.removeChild(area)
+  }
 }
 $('#download').onclick = download
 $('#share').onclick = () => {
